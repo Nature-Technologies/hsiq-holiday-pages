@@ -37,7 +37,83 @@ footer{background:#fff;padding:28px 0;font-size:13px;color:#5B6670;text-align:ce
  .hero .wrap{grid-template-columns:1fr} .hero h1{font-size:30px} .grid{grid-template-columns:repeat(2,1fr)} .steps{grid-template-columns:1fr} .tiles{grid-template-columns:1fr}
  form{grid-template-columns:1fr}
 }
-</style></head><body>
+</style><!-- HSIQ landing page tracking (InWork): START. Paste once per page, at the end of the head section, on /new-year/ and /call/ only. -->
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-DBG2RZB5ES"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-DBG2RZB5ES', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+<!-- Microsoft Clarity -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "100695rj7ax");
+</script>
+<!-- Phone, email and callback form tracking -->
+<script>
+(function () {
+  var FORM = 'iframe[data-form-id="GoohHWlhEJaiAw18rAEO"]';
+
+  function send(name, place) {
+    try { gtag('event', name, { link_location: place }); } catch (e) {}
+    try { window.clarity('event', name); } catch (e) {}
+  }
+  function place(el) {
+    if (el.closest('header')) return 'header';
+    if (el.closest('footer')) return 'footer';
+    if (el.closest('#callback')) return 'callback_section';
+    return 'main';
+  }
+
+  // Taps on phone, email and "request a callback" links
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = (a.getAttribute('href') || '').toLowerCase();
+    if (href.indexOf('tel:') === 0) send('phone_click', place(a));
+    else if (href.indexOf('mailto:') === 0) send('email_click', place(a));
+    else if (/#callback$/.test(href)) send('callback_link_click', place(a));
+  }, true);
+
+  // The form is in a GoHighLevel frame, so only "seen" and "clicked into" can be tracked here.
+  // Real submissions are counted in GoHighLevel.
+  function watchForm() {
+    if (!document.querySelector(FORM)) return; // /call/ has no form
+    var seen = false, started = false;
+    if ('IntersectionObserver' in window) {
+      var box = document.querySelector(FORM);
+      if (box) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (x) {
+            if (x.isIntersecting && x.intersectionRect.height >= 150 && !seen) {
+              seen = true; io.disconnect(); send('callback_form_view', 'callback_section');
+            }
+          });
+        }, { threshold: [0, 0.1, 0.15, 0.25, 0.5] });
+        io.observe(box);
+      }
+    }
+    var timer = setInterval(function () {
+      var el = document.activeElement;
+      if (!started && el && el.matches && el.matches(FORM)) {
+        started = true; clearInterval(timer); send('callback_form_start', 'callback_section');
+      }
+    }, 500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', watchForm);
+  else watchForm();
+})();
+</script>
+<!-- HSIQ landing page tracking (InWork): END -->
+</head><body>
 <header><div class="wrap"><img src="hsiq-logo.png" alt="Home Service IQ" width="170"><a class="btn" href="tel:+17274015004">&#9742;&nbsp; Call (727) 401-5004</a></div></header>
 <div class="hero"><div class="wrap">
  <div><div class="eyebrow">Custom New Year cards for your customers</div>
@@ -77,5 +153,6 @@ footer{background:#fff;padding:28px 0;font-size:13px;color:#5B6670;text-align:ce
  <p class="consent">By sending this form, you agree that Home Service IQ may call or email you about your request. See our <a href="https://homeserviceiq.com/privacy-policy">Privacy Policy</a>.</p></div></section>
 <footer><img src="hsiq-logo.png" alt="Home Service IQ" width="140" style="display:block;margin:0 auto 10px"><div>Home Service IQ &middot; Know Where to Grow<br>
 1000 Central Ave, St. Petersburg, FL 33705<br>
- <a href="mailto:info@homeserviceiq.com">info@homeserviceiq.com</a> &middot; <a href="https://homeserviceiq.com/privacy-policy">Privacy Policy</a> &middot; <a href="https://holiday.homeserviceiq.com/unsubscribe/">Unsubscribe</a></div></footer>
+ <a href="mailto:info@homeserviceiq.com">info@homeserviceiq.com</a> &middot; <a href="https://homeserviceiq.com/privacy-policy">Privacy Policy</a> &middot; <a href="https://holiday.homeserviceiq.com/unsubscribe/">Unsubscribe</a><br>
+This page uses cookies, Google Analytics and Microsoft Clarity to record visits, clicks and scrolling, so we can improve it.</div></footer>
 </body></html>
